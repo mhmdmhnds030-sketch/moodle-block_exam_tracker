@@ -1,0 +1,34 @@
+<div class="p-3 border rounded bg-white shadow-sm">
+    <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+        <div>
+            <h6 class="mb-0 text-primary fw-bold">👋 {{username}}</h6>
+            <small class="text-muted">{{welcomemsg}}</small>
+        </div>
+        <span class="badge bg-primary text-white rounded-pill px-3 py-2">
+            {{totallabel}} {{quizcount}}
+        </span>
+    </div>
+
+    {{#hasquizzes}}
+        <h6 class="small fw-bold text-secondary mt-3 mb-2">{{latestlabel}}</h6>
+        <ul class="list-group list-group-flush">
+            {{#quizzes}}
+                <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-semibold text-dark">{{name}}</div>
+                        <small class="text-muted">{{coursename}}</small>
+                    </div>
+                    <a href="{{url}}" class="btn btn-sm btn-outline-primary">
+                        {{startlabel}}
+                    </a>
+                </li>
+            {{/quizzes}}
+        </ul>
+    {{/hasquizzes}}
+
+    {{^hasquizzes}}
+        <div class="alert alert-light border text-center small mb-0 mt-2">
+            {{noquizzes}}
+        </div>
+    {{/hasquizzes}}
+</div>
